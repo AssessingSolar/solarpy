@@ -82,6 +82,9 @@ def read_t16(filename, drop_dates=False, map_variables=False, encoding="utf-8"):
             "longitude deg E",
             "altitude in m amsl",
         ]:
+            if (str(meta[k]) == "None") or (meta[k] == "") | (meta[k].lower() == "nan"):
+                meta[k] = np.nan
+                continue
             # convert to float or int
             meta[k] = float(meta[k]) if "." in meta[k] else int(meta[k])
             if meta[k] == -999:
